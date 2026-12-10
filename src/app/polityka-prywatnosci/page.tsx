@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Polityka prywatności',
   description: 'Polityka prywatności M&T ANATOL - informacje o przetwarzaniu danych osobowych zgodnie z RODO',
+  alternates: { canonical: '/polityka-prywatnosci' },
 };
 
 export default function PolitykaPrywatnosciPage() {

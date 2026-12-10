@@ -182,7 +182,7 @@ export function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${siteConfig.url}${item.href}`,
+      item: item.href === '/' ? siteConfig.url : `${siteConfig.url}${item.href}`,
     })),
   };
 

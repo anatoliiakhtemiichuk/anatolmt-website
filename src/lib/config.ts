@@ -4,7 +4,7 @@
  */
 
 // Primary production domain - used as default when SITE_URL is not set
-const DEFAULT_SITE_URL = 'https://anatolmt.pl';
+const DEFAULT_SITE_URL = 'https://www.anatolmt.pl';
 
 /**
  * Get the site URL from environment or use default

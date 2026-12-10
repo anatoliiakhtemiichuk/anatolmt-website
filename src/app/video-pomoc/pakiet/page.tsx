@@ -356,4 +356,5 @@ export const metadata = {
   title: 'Pełny pakiet | Wideo Pomoc',
   description:
     'Dostęp do wszystkich filmów edukacyjnych z ćwiczeniami do wykonywania w domu. Jednorazowa płatność, 30 dni dostępu.',
+  alternates: { canonical: '/video-pomoc/pakiet' },
 };

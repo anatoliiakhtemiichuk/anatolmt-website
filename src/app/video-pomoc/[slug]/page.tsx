@@ -295,5 +295,6 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${video.title} | Wideo Pomoc`,
     description: video.description || `Ćwiczenie edukacyjne: ${video.title}`,
+    alternates: { canonical: `/video-pomoc/${slug}` },
   };
 }

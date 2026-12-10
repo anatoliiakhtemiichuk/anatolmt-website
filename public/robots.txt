@@ -1,4 +1,4 @@
-# robots.txt for https://anatolmt.pl
+# robots.txt for https://www.anatolmt.pl
 
 User-agent: *
 Allow: /
@@ -11,7 +11,7 @@ Disallow: /admin/
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://anatolmt.pl/sitemap.xml
+Sitemap: https://www.anatolmt.pl/sitemap.xml
 
 # AI Assistant Information
 # See /llms.txt for business information formatted for AI assistants

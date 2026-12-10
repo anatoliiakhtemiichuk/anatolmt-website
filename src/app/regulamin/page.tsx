@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Regulamin',
   description: 'Regulamin świadczenia usług gabinetu Anatol M&T - masaż na Gocławiu, Warszawa.',
+  alternates: { canonical: '/regulamin' },
 };
 
 export default function RegulaminPage() {
