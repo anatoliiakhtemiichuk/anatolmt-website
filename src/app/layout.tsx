@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Header, Footer, MobileBookingBar } from '@/components/layout';
 import { LenisProvider } from '@/components/providers';
-import { getSiteUrl } from '@/lib/config';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
 const geistSans = Geist({
@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-const siteUrl = getSiteUrl();
+// Canonical production domain (www) - single source: siteConfig.url
+const siteUrl = siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,9 +36,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'M&T ANATOL' }],
   verification: {
     google: 'google79c03bcbf3808796',
-  },
-  alternates: {
-    canonical: siteUrl,
   },
   openGraph: {
     type: 'website',

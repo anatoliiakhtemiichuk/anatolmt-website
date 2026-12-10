@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: 'Masaż terapeutyczny i masaż powięziowy w Warszawie',
   description:
     'Profesjonalny masaż terapeutyczny i masaż powięziowy w Warszawie. Praca z napięciami mięśniowo-powięziowymi, bólem kręgosłupa, regeneracja. Gabinet na Gocławiu.',
-  url: 'https://anatolmt.pl',
+  url: 'https://www.anatolmt.pl',
   locale: 'pl_PL',
   language: 'pl',
 
