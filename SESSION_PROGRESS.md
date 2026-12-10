@@ -66,7 +66,7 @@
 - Added `reviewPlatforms` array with real review links
 - Created two prominent CTA buttons:
   - **Google Reviews:** Blue gradient button → https://maps.app.goo.gl/cUQFbaBuvnUoHX1U6
-  - **Booksy Reviews:** Purple gradient button → https://booksy.com/pl-pl/217565_anatol-m-t_fizjoterapia_3_warszawa#reviews-section
+  - **Booksy Reviews:** Purple gradient button → https://anatolmt.booksy.com
 - Updated section heading: "Zobacz prawdziwe opinie pacjentów"
 - Both open in new tabs with proper `rel="noopener noreferrer"`
 - Hover animations and scale effects
