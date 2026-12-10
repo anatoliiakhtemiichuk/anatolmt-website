@@ -2,12 +2,13 @@ import { Metadata } from 'next';
 import { Calendar, ExternalLink } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Breadcrumbs } from '@/components/seo';
 
 const BOOKSY_URL = siteConfig.links.booksy;
 
 export const metadata: Metadata = {
-  title: `Cennik usług | ${siteConfig.name} - Masaż Warszawa`,
-  description: `Cennik masażu terapeutycznego w Warszawie. Masaż terapeutyczny od ${siteConfig.services[1].priceFrom} zł. Rezerwacja online przez Booksy. Gabinet ${siteConfig.address.district}.`,
+  title: 'Cennik masażu - Gocław, Warszawa',
+  description: `Cennik masażu w gabinecie na Gocławiu (Praga-Południe, Warszawa). Aktualne ceny i wolne terminy sprawdzisz w Booksy.`,
   keywords: [
     'cennik masażu Warszawa',
     'ceny masażu terapeutycznego',
@@ -43,6 +44,8 @@ export const metadata: Metadata = {
 export default function PricesPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: 'Cennik', href: '/cennik' }]} />
+
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white py-16 lg:py-24">
         <Container>

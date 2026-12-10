@@ -4,6 +4,7 @@ import { useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
+import { Breadcrumbs } from '@/components/seo';
 import {
   CategoryCard,
   VideoCard,
@@ -411,8 +412,11 @@ function VideoPomocContent() {
  */
 export default function VideoPomocPage() {
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <VideoPomocContent />
-    </Suspense>
+    <>
+      <Breadcrumbs items={[{ name: 'Wideo Pomoc', href: '/video-pomoc' }]} />
+      <Suspense fallback={<LoadingFallback />}>
+        <VideoPomocContent />
+      </Suspense>
+    </>
   );
 }

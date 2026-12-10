@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { Breadcrumbs } from '@/components/seo';
 
 export const metadata: Metadata = {
-  title: `Dla firm - Masaż dla pracowników | ${siteConfig.name}`,
-  description: `Masaż terapeutyczny jako benefit dla pracowników biurowych. Wsparcie przy napięciach od pracy siedzącej. Współpraca B2B z gabinetem na Gocławiu.`,
+  title: 'Masaż dla firm - benefit dla pracowników, Warszawa',
+  description: `Masaż jako benefit dla pracowników biurowych. Współpraca B2B z gabinetem na Gocławiu (Praga-Południe, Warszawa).`,
   keywords: [
     'masaż dla firm Warszawa',
     'benefit pracowniczy masaż',
@@ -42,5 +43,10 @@ export default function DlaFirmLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Breadcrumbs items={[{ name: 'Dla firm', href: '/dla-firm' }]} />
+      {children}
+    </>
+  );
 }

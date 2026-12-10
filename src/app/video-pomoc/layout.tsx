@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: `Wideo Pomoc - Ćwiczenia wspierające | ${siteConfig.name}`,
+  title: 'Wideo Pomoc - filmy z ćwiczeniami do domu',
   description: `Filmy z ćwiczeniami wspierającymi do wykonywania w domu. Mobilizacja, wzmacnianie, rozciąganie. Materiały edukacyjne po wizycie.`,
   keywords: [
     'ćwiczenia wspierające wideo',

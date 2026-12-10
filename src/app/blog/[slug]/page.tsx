@@ -6,7 +6,8 @@ import { Calendar, ArrowLeft } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { getAllSlugs, getPostBySlug } from '@/lib/blog';
 import { siteConfig } from '@/config/site';
-import { BreadcrumbSchema, BlogPostingSchema } from '@/components/seo/JsonLd';
+import { BlogPostingSchema } from '@/components/seo/JsonLd';
+import { Breadcrumbs } from '@/components/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${post.title} | Blog`,
+    title: post.title,
     description: post.description,
     alternates: {
       canonical: `${siteConfig.url}/blog/${post.slug}`,
@@ -75,9 +76,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <BreadcrumbSchema
+      <Breadcrumbs
         items={[
-          { name: 'Strona główna', href: '/' },
           { name: 'Blog', href: '/blog' },
           { name: post.title, href: `/blog/${post.slug}` },
         ]}
@@ -146,6 +146,10 @@ export default async function BlogPostPage({ params }: PageProps) {
       <section className="pb-16 lg:pb-24">
         <Container>
           <div className="max-w-3xl mx-auto">
+            <p className="text-gray-700 mb-6">
+              Sprawdź <Link href="/cennik" className="text-[#2563EB] hover:text-[#1D4ED8] font-medium underline">cennik</Link>{' '}
+              lub <Link href="/kontakt" className="text-[#2563EB] hover:text-[#1D4ED8] font-medium underline">skontaktuj się z gabinetem</Link>.
+            </p>
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 text-[#2563EB] hover:text-[#1D4ED8] font-medium transition-colors max-sm:min-h-11"

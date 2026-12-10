@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { Header, Footer } from '@/components/layout';
+import { Header, Footer, MobileBookingBar } from '@/components/layout';
 import { LenisProvider } from '@/components/providers';
 import { getSiteUrl } from '@/lib/config';
 import './globals.css';
@@ -20,8 +20,8 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'M&T ANATOL',
-    template: '%s | M&T ANATOL',
+    default: 'Anatol M&T - masaż Gocław, Warszawa',
+    template: '%s | Anatol M&T',
   },
   description:
     'Profesjonalny masaż terapeutyczny i masaż powięziowy. Umów wizytę online. Doświadczony masażysta, indywidualne podejście do każdego klienta.',
@@ -73,12 +73,13 @@ export default function RootLayout({
   return (
     <html lang="pl" data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-white text-[#0F172A] flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-white text-[#0F172A] flex flex-col max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]`}
       >
         <LenisProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileBookingBar />
         </LenisProvider>
       </body>
     </html>
