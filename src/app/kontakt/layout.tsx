@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { Breadcrumbs } from '@/components/seo';
 
 export const metadata: Metadata = {
-  title: `Kontakt | ${siteConfig.name} - Masaż terapeutyczny Warszawa`,
+  title: 'Kontakt i dojazd - masaż Gocław, Warszawa',
   description: `Skontaktuj się z gabinetem ${siteConfig.name}. ${siteConfig.address.full}. Tel: ${siteConfig.contact.phone}. Rezerwacja wizyty online.`,
   keywords: [
     'kontakt masaż Warszawa',
@@ -41,5 +42,10 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Breadcrumbs items={[{ name: 'Kontakt', href: '/kontakt' }]} />
+      {children}
+    </>
+  );
 }

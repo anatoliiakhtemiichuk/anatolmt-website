@@ -5,10 +5,10 @@ import { Calendar, ArrowRight } from 'lucide-react';
 import { Container, Card, CardContent } from '@/components/ui';
 import { getAllPosts } from '@/lib/blog';
 import { siteConfig } from '@/config/site';
-import { BreadcrumbSchema } from '@/components/seo/JsonLd';
+import { Breadcrumbs } from '@/components/seo';
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Blog o masażu i pracy z ciałem',
   description: 'Artykuły o masażu, napięciu mięśni i pracy z ciałem. Blog Anatol M&T Warszawa.',
   alternates: {
     canonical: `${siteConfig.url}/blog`,
@@ -37,12 +37,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <BreadcrumbSchema
-        items={[
-          { name: 'Strona główna', href: '/' },
-          { name: 'Blog', href: '/blog' },
-        ]}
-      />
+      <Breadcrumbs items={[{ name: 'Blog', href: '/blog' }]} />
 
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white py-16 lg:py-24">

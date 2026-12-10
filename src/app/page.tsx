@@ -505,6 +505,13 @@ export default async function HomePage() {
                 </StaggerItem>
               ))}
             </StaggerGrid>
+            <p className="text-center text-gray-600 mt-8">
+              Więcej o masażu i o tym, jak wyglądają wizyty, przeczytasz na{' '}
+              <Link href="/blog" className="text-[#2563EB] hover:text-[#1D4ED8] font-medium underline">
+                blogu
+              </Link>
+              .
+            </p>
           </div>
         </Container>
       </section>

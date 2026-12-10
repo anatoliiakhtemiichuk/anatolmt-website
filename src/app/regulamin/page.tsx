@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Regulamin | M&T ANATOL',
-  description: 'Regulamin świadczenia usług M&T ANATOL - masaż terapeutyczny',
+  title: 'Regulamin',
+  description: 'Regulamin świadczenia usług gabinetu Anatol M&T - masaż na Gocławiu, Warszawa.',
 };
 
 export default function RegulaminPage() {

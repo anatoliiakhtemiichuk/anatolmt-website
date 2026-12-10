@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: `Rezerwacja wizyty | ${siteConfig.name} - Masaż ${siteConfig.address.district}, Warszawa`,
+  title: `Rezerwacja wizyty - masaż ${siteConfig.address.district}, Warszawa`,
   description: `Zarezerwuj wizytę w gabinecie ${siteConfig.name}. Masaż terapeutyczny ${siteConfig.address.district}, Warszawa. Rezerwacja online przez Booksy.`,
   keywords: [
     'rezerwacja masażu Warszawa',
