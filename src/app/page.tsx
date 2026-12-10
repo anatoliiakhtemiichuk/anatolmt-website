@@ -142,7 +142,7 @@ const reviewPlatforms = [
   },
   {
     name: 'Booksy',
-    url: 'https://booksy.com/pl-pl/217565_anatol-m-t_fizjoterapia_3_warszawa#reviews-section',
+    url: siteConfig.links.booksy,
     icon: Star,
     bgColor: 'bg-gradient-to-br from-purple-500 to-purple-600',
     hoverColor: 'hover:from-purple-600 hover:to-purple-700',

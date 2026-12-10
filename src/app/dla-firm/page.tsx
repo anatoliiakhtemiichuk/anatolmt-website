@@ -633,7 +633,7 @@ export default function DlaFirmPage() {
                       </a>
                       {' '}i{' '}
                       <a
-                        href="https://booksy.com/pl-pl/217565_anatol-m-t_fizjoterapia_3_warszawa#reviews-section"
+                        href={siteConfig.links.booksy}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#2563EB] hover:underline"
