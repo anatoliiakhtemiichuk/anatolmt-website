@@ -1,3 +1,5 @@
+import { CookieSettingsButton } from '@/components/layout';
+
 export const metadata = {
   title: 'Polityka prywatności',
   description: 'Polityka prywatności M&T ANATOL - informacje o przetwarzaniu danych osobowych zgodnie z RODO',
@@ -86,6 +88,7 @@ export default function PolitykaPrywatnosciPage() {
             <ol className="list-decimal list-outside ml-6 space-y-4">
               <li>Dostawcy usług IT (hosting, poczta, systemy rezerwacji)</li>
               <li>Operatorzy płatności (Stripe)</li>
+              <li>Google Ireland Limited (Google Ads - tylko po wyrażeniu zgody na pliki cookies)</li>
               <li>Organy publiczne (w przypadkach przewidzianych prawem)</li>
               <li>Nie sprzedajemy danych osobowych podmiotom trzecim.</li>
             </ol>
@@ -121,8 +124,9 @@ export default function PolitykaPrywatnosciPage() {
           <section className="py-8 border-b border-[#e5e5e5]">
             <h2 className="text-xl font-bold mb-6">§ 7. Pliki cookies</h2>
             <ol className="list-decimal list-outside ml-6 space-y-4">
-              <li>Strona wykorzystuje wyłącznie niezbędne pliki cookies, wymagane do jej prawidłowego działania (np. utrzymanie sesji w panelu administracyjnym).</li>
-              <li>Strona nie wykorzystuje plików cookies analitycznych ani marketingowych.</li>
+              <li>Strona wykorzystuje niezbędne pliki cookies, wymagane do jej prawidłowego działania (np. utrzymanie sesji w panelu administracyjnym).</li>
+              <li>Za Twoją zgodą strona korzysta z narzędzia Google Ads (Google Ireland Limited), które zapisuje pliki cookies marketingowe, aby mierzyć skuteczność reklam - np. czy kliknięcie reklamy zakończyło się przejściem do rezerwacji w Booksy. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Dane mogą być przekazywane do USA na zasadach określonych przez Google.</li>
+              <li>Bez zgody pliki cookies Google Ads nie są zapisywane (Google Consent Mode). Wybór zapamiętujemy w pamięci przeglądarki (localStorage). Zgodę możesz w każdej chwili zmienić lub wycofać: <CookieSettingsButton />.</li>
               <li>Linki do zewnętrznych serwisów (np. Booksy, Google Maps) przenoszą na strony, które stosują własne zasady dotyczące plików cookies.</li>
               <li>Zarządzanie plikami cookies jest możliwe w ustawieniach przeglądarki.</li>
             </ol>
