@@ -18,6 +18,9 @@ const geistMono = Geist_Mono({
 // Canonical production domain (www) - single source: siteConfig.url
 const siteUrl = siteConfig.url;
 
+const GOOGLE_ADS_ID = 'AW-18609053567';
+const GOOGLE_ADS_CONVERSION = 'AW-18609053567/eq8rCLaY88wdEP--vqlF';
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -70,6 +73,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pl" data-scroll-behavior="smooth">
+      <head>
+        {/* Google tag (Google Ads) - jedyny tag Google na stronie */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');`,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-white text-[#0F172A] flex flex-col max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]`}
       >
@@ -79,6 +91,12 @@ export default function RootLayout({
           <Footer />
           <MobileBookingBar />
         </LenisProvider>
+        {/* Konwersja Google Ads przy kliknięciu w link rezerwacji (Booksy) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="booksy.com"]');if(!a||typeof gtag!=='function')return;gtag('event','conversion',{send_to:'${GOOGLE_ADS_CONVERSION}',value:200.0,currency:'PLN'});});`,
+          }}
+        />
       </body>
     </html>
   );
