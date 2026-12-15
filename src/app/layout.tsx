@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { Header, Footer, MobileBookingBar } from '@/components/layout';
+import { Header, Footer, MobileBookingBar, CookieBanner } from '@/components/layout';
 import { LenisProvider } from '@/components/providers';
 import { siteConfig } from '@/config/site';
 import './globals.css';
@@ -74,11 +74,14 @@ export default function RootLayout({
   return (
     <html lang="pl" data-scroll-behavior="smooth">
       <head>
-        {/* Google tag (Google Ads) - jedyny tag Google na stronie */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} />
+        {/* Consent Mode v2 - default denied, MUST run before the Google tag (loaded below in the same script).
+            Key 'cookie-consent' is shared with CookieBanner.tsx. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('cookie-consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}` +
+              // Google tag (Google Ads) - jedyny tag Google na stronie. Loaded from here, not as
+              // <script async src>, because React hoists async scripts above the consent default.
+              `gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}';document.head.appendChild(s);`,
           }}
         />
       </head>
@@ -90,6 +93,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <MobileBookingBar />
+          <CookieBanner />
         </LenisProvider>
         {/* Konwersja Google Ads przy kliknięciu w link rezerwacji (Booksy) */}
         <script
